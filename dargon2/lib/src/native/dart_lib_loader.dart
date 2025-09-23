@@ -8,8 +8,6 @@ import 'dart:io';
 import 'dart:isolate';
 
 import 'package:dargon2_core/dargon2_core.dart';
-// ignore: deprecated_member_use
-import 'dart:cli';
 
 /// The Dylib Loader for any Dart native apps, regardless of platform. Loads the dylib
 /// from the given path, based off a conditional import on dart:ui
@@ -31,7 +29,7 @@ class DartLibLoader implements LibLoader {
   String getPath() {
     final rootLibrary = 'package:dargon2/dargon2.dart';
     // ignore: deprecated_member_use
-    var rootPath = waitFor(Isolate.resolvePackageUri(Uri.parse(rootLibrary)))!
+    var rootPath = Isolate.resolvePackageUriSync(Uri.parse(rootLibrary))!
         .resolve('src/blobs/')
         .toFilePath(windows: Platform.isWindows);
     if (Platform.isMacOS) return '${rootPath}libargon2-darwin.dylib';

@@ -19,7 +19,8 @@ class DartLibLoader implements LibLoader {
   /// Returns a [DynamicLibrary], which is the Argon2 Library
   @override
   DynamicLibrary loadLib() {
-    return DynamicLibrary.open(getPath());
+    final path = Platform.environment['ARGON2_PATH'];
+    return DynamicLibrary.open(path ?? getPath());
   }
 
   /// The private getPath method, set to handle paths from all 3 Desktop platforms.
